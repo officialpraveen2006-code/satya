@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SATYA ACADEMY - Official Telegram Study Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton & Archivo Black for heavy 3D poster typography + Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        poster: ['Archivo Black', 'Anton', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#061D59',
+                            900: '#031138',
+                        },
+                        gold: {
+                            300: '#FFF176',
+                            400: '#FFE600',
+                            500: '#FFC400',
+                            600: '#E59800',
+                        },
+                        crimson: {
+                            500: '#FF1E1E',
+                            600: '#D90000',
+                        },
+                        telegram: {
+                            400: '#38B6FF',
+                            500: '#0088CC',
+                            600: '#006699',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Royal Blue Sunburst Poster Background */
+        .sunburst-poster {
+            background-color: #0039C6;
+            background-image:
+                radial-gradient(circle at 50% 30%, rgba(45, 165, 255, 0.85) 0%, rgba(0, 38, 160, 0.96) 72%),
+                repeating-conic-gradient(
+                    from 0deg at 50% 30%,
+                    rgba(255, 255, 255, 0.11) 0deg 8deg,
+                    transparent 8deg 16deg
+                );
+        }
+
+        /* Heavy 3D Golden Typography matching "Satya bhai" */
+        .poster-gold-text {
+            font-family: 'Archivo Black', sans-serif;
+            background: linear-gradient(180deg, #FFF999 0%, #FFE600 48%, #FFA800 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2.5px 0px #020A24) drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.75));
+        }
+
+        /* Heavy White Text with Navy Stroke matching "Onlain khaiwal" */
+        .poster-white-text {
+            font-family: 'Archivo Black', sans-serif;
+            font-style: italic;
+            color: #FFFFFF;
+            text-shadow:
+                -1.5px -1.5px 0 #04123B,
+                 1.5px -1.5px 0 #04123B,
+                -1.5px  1.5px 0 #04123B,
+                 1.5px  1.5px 0 #04123B,
+                 0px    3px   0 #02081F;
+        }
+
+        /* Red Brush-Stroke Banner */
+        .crimson-brush {
+            background: linear-gradient(90deg, #CC0000 0%, #FF1F1F 50%, #CC0000 100%);
+            clip-path: polygon(2% 10%, 98% 2%, 100% 28%, 97% 52%, 100% 78%, 96% 96%, 3% 98%, 0% 74%, 2% 48%, 0% 20%);
+            box-shadow: 0 6px 16px rgba(217, 0, 0, 0.55);
+        }
+
+        /* 3D Glossy Subject Spheres */
+        .ball-red {
+            background: radial-gradient(circle at 30% 28%, #FF7A7A, #E60000 58%, #730000 100%);
+            box-shadow: 0 6px 14px rgba(230, 0, 0, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.75);
+        }
+        .ball-blue {
+            background: radial-gradient(circle at 30% 28%, #75BDFF, #0055FF 58%, #002175 100%);
+            box-shadow: 0 6px 14px rgba(0, 85, 255, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.75);
+        }
+        .ball-green {
+            background: radial-gradient(circle at 30% 28%, #7AFF9B, #00B82E 58%, #004A12 100%);
+            box-shadow: 0 6px 14px rgba(0, 184, 46, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.75);
+        }
+        .ball-purple {
+            background: radial-gradient(circle at 30% 28%, #E08CFF, #7A00CC 58%, #350059 100%);
+            box-shadow: 0 6px 14px rgba(122, 0, 204, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.75);
+        }
+
+        /* Dot Grid Decoration */
+        .dots-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.8px, transparent 1.8px);
+            background-size: 9px 9px;
+        }
+
+        /* Telegram Button Pulse */
+        @keyframes pulseTg {
+            0% { box-shadow: 0 0 0 0 rgba(56, 182, 255, 0.85); }
+            70% { box-shadow: 0 0 0 12px rgba(56, 182, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 182, 255, 0); }
+        }
+        .tg-pulse {
+            animation: pulseTg 1.8s infinite;
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .float-slow {
+            animation: floatY 2.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#020B26] min-h-screen flex items-center justify-center p-0 sm:p-3 overflow-x-hidden select-none">
+
+    <!-- STRICT MOBILE POSTER CONTAINER (Max 410px wide, single-screen fit for 375x812 & 390x844) -->
+    <div class="w-full max-w-[410px] min-h-screen sm:min-h-0 sm:rounded-[30px] sunburst-poster relative overflow-hidden sm:border-[3px] sm:border-gold-400 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between px-3.5 py-3">
+
+        <!-- Corner White Dot-Matrix Grids (Matching reference poster) -->
+        <div class="dots-grid w-11 h-14 absolute top-36 left-2 opacity-60 pointer-events-none"></div>
+        <div class="dots-grid w-11 h-14 absolute bottom-14 right-2 opacity-60 pointer-events-none"></div>
+
+        <!-- TOP BAR: Crown Badge -->
+        <div class="relative z-20 flex items-center justify-between">
+            <div class="inline-flex items-center gap-1.5 bg-navy-900/90 border border-gold-400 px-2.5 py-1 rounded-full shadow">
+                <i class="fa-solid fa-crown text-gold-400 text-[10px]"></i>
+                <span class="text-gold-400 font-extrabold text-[9.5px] tracking-wider uppercase">
+                    INDIA'S #1 STUDY CHANNEL
+                </span>
+            </div>
+
+            <a href="https://t.me/+psQPxmKMZ1hhMjg1" target="_blank" rel="noopener noreferrer"
+               class="bg-telegram-500 hover:bg-telegram-400 text-white font-extrabold text-[10px] px-2.5 py-1 rounded-full border border-white shadow flex items-center gap-1 active:scale-95 transition">
+                <i class="fa-brands fa-telegram text-xs"></i>
+                <span>OFFICIAL</span>
+            </a>
+        </div>
+
+        <!-- UPPER POSTER VISUAL CLUSTER: Left Cards + Center Mentor + Right 4 Spheres -->
+        <div class="relative z-10 grid grid-cols-12 items-center mt-1.5 mb-1">
+
+            <!-- LEFT (4 cols): Golden Crown + 4 Fanned Ace Subject Cards -->
+            <div class="col-span-4 flex flex-col items-center justify-center relative">
+                <!-- Golden Crown SVG -->
+                <svg class="w-16 h-11 mb-0.5 float-slow drop-shadow-[0_4px_6px_rgba(0,0,0,0.65)]" viewBox="0 0 120 85" fill="none">
+                    <path d="M14 66L4 22L36 45L60 10L84 45L116 22L106 66H14Z" fill="url(#goldCrownMobile)" stroke="#FFF" stroke-width="3"/>
+                    <rect x="14" y="68" width="92" height="10" rx="5" fill="url(#goldCrownMobile)" stroke="#FFF" stroke-width="2"/>
+                    <circle cx="4" cy="19" r="5" fill="#FFE600"/>
+                    <circle cx="60" cy="8" r="6" fill="#FFE600"/>
+                    <circle cx="116" cy="19" r="5" fill="#FFE600"/>
+                    <circle cx="60" cy="49" r="5" fill="#FF1E1E"/>
+                    <defs>
+                        <linearGradient id="goldCrownMobile" x1="60" y1="10" x2="60" y2="78" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFF78A"/>
+                            <stop offset="0.5" stop-color="#FFD000"/>
+                            <stop offset="1" stop-color="#D97706"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- 4 Compact Fanned Ace Cards -->
+                <div class="relative w-28 h-20 flex items-center justify-center">
+                    <button type="button" onclick="selectSubject('MATH')" class="w-11 h-16 bg-white rounded-md shadow-lg border border-gray-300 p-1 text-navy-900 transform -rotate-20 -translate-x-7 active:scale-95 transition flex flex-col justify-between">
+                        <span class="font-poster text-[9px] leading-none">A♠</span>
+                        <span class="text-[7px] font-black">MATH</span>
+                    </button>
+                    <button type="button" onclick="selectSubject('SCI')" class="w-11 h-16 bg-white rounded-md shadow-lg border border-gray-300 p-1 text-crimson-600 transform -rotate-7 -translate-x-2.5 active:scale-95 transition flex flex-col justify-between">
+                        <span class="font-poster text-[9px] leading-none">A♥</span>
+                        <span class="text-[7px] font-black">SCI</span>
+                    </button>
+                    <button type="button" onclick="selectSubject('ENG')" class="w-11 h-16 bg-white rounded-md shadow-lg border border-gray-300 p-1 text-emerald-700 transform rotate-7 translate-x-2.5 active:scale-95 transition flex flex-col justify-between">
+                        <span class="font-poster text-[9px] leading-none">A♣</span>
+                        <span class="text-[7px] font-black">ENG</span>
+                    </button>
+                    <button type="button" onclick="selectSubject('GK')" class="w-11 h-16 bg-white rounded-md shadow-lg border border-gray-300 p-1 text-purple-700 transform rotate-20 translate-x-7 active:scale-95 transition flex flex-col justify-between">
+                        <span class="font-poster text-[9px] leading-none">A♦</span>
+                        <span class="text-[7px] font-black">GK</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CENTER (4 cols): Mentor Portrait -->
+            <div class="col-span-4 flex flex-col items-center justify-center relative z-20">
+                <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-b from-gold-400 via-gold-500 to-crimson-500 shadow-[0_0_22px_rgba(255,230,0,0.75)]">
+                    <img
+                        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=360&q=80"
+                        onerror="this.src='https://placehold.co/240x240/031138/FFE600?text=SATYA+SIR'"
+                        alt="Satya Sir"
+                        class="w-full h-full object-cover rounded-full border-2 border-navy-900"
+                    >
+                </div>
+                <span class="-mt-2.5 bg-navy-900 text-gold-400 border border-gold-400 text-[8.5px] font-extrabold px-2 py-0.5 rounded-full whitespace-nowrap shadow">
+                    ★ SATYA SIR
+                </span>
+            </div>
+
+            <!-- RIGHT (4 cols): 4 Glowing 3D Spheres inside Golden Orbit Ring -->
+            <div class="col-span-4 flex items-center justify-center relative">
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                    <!-- Golden Orbit Ring -->
+                    <div class="absolute w-28 h-14 border-[3px] border-gold-400 rounded-full transform -rotate-12 shadow-[0_0_10px_rgba(255,230,0,0.8)] pointer-events-none"></div>
+
+                    <!-- Red Sphere: MATH -->
+                    <button type="button" onclick="selectSubject('MATH')" class="ball-red absolute top-0 left-0.5 w-12 h-12 rounded-full border border-white flex items-center justify-center active:scale-90 transition z-10">
+                        <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center font-poster text-navy-900 text-[8.5px]">
+                            MATH
+                        </span>
+                    </button>
+
+                    <!-- Blue Sphere: SCI -->
+                    <button type="button" onclick="selectSubject('SCI')" class="ball-blue absolute top-2 right-0 w-12 h-12 rounded-full border border-white flex items-center justify-center active:scale-90 transition z-20">
+                        <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center font-poster text-blue-700 text-[9px]">
+                            SCI
+                        </span>
+                    </button>
+
+                    <!-- Green Sphere: ENG -->
+                    <button type="button" onclick="selectSubject('ENG')" class="ball-green absolute bottom-1 left-1 w-12 h-12 rounded-full border border-white flex items-center justify-center active:scale-90 transition z-20">
+                        <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center font-poster text-emerald-700 text-[9px]">
+                            ENG
+                        </span>
+                    </button>
+
+                    <!-- Purple Sphere: GK -->
+                    <button type="button" onclick="selectSubject('GK')" class="ball-purple absolute bottom-0 right-0.5 w-12 h-12 rounded-full border border-white flex items-center justify-center active:scale-90 transition z-10">
+                        <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center font-poster text-purple-800 text-[9px]">
+                            GK
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE COMPACT TOPIC PILL -->
+        <div id="topic-pill" class="relative z-20 mx-auto bg-navy-900/95 border border-gold-400/80 text-gold-300 text-[10.5px] font-semibold px-3 py-1 rounded-full text-center shadow transition-all">
+            <i class="fa-solid fa-bolt text-gold-400 mr-1"></i>
+            <span id="topic-pill-text">Tap MATH, SCI, ENG or GK sphere for daily batch timing!</span>
+        </div>
+
+        <!-- MAIN POSTER CENTERPIECE: 3D Gold "SATYA ACADEMY" + Perched Crown -->
+        <div class="relative z-20 mt-3">
+            <!-- Small Perched Crown on Top-Left of Headline Box -->
+            <div class="absolute -top-4 left-3 z-30 transform -rotate-12 bg-navy-900 border-2 border-gold-400 w-8 h-8 rounded-full flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-crown text-gold-400 text-sm"></i>
+            </div>
+
+            <div class="bg-navy-900 border-[3px] border-gold-400 rounded-2xl px-3 py-2 text-center shadow-[0_10px_22px_rgba(0,0,0,0.85)] transform -rotate-1">
+                <h1 class="text-[30px] leading-none uppercase tracking-tight poster-gold-text">
+                    SATYA ACADEMY
+                </h1>
+            </div>
+
+            <!-- CRIMSON RED BRUSH-STROKE SUBTITLE BANNER -->
+            <div class="crimson-brush w-[94%] mx-auto py-1.5 px-3 -mt-1 relative z-20 text-center transform -rotate-1">
+                <p class="text-[15px] uppercase tracking-wide poster-white-text">
+                    FREE LIVE CLASSES &amp; NOTES
+                </p>
+            </div>
+        </div>
+
+        <!-- DARK NAVY GOLD-BORDERED SUBJECT BAR: "MATH | SCI | ENG | GK" -->
+        <div class="relative z-20 mx-auto mt-2 bg-navy-900 border-[3px] border-gold-400 rounded-xl px-5 py-1.5 shadow-lg flex items-center justify-center gap-3 font-poster text-base">
+            <button type="button" onclick="selectSubject('MATH')" class="text-white active:text-gold-400 transition">MATH</button>
+            <span class="text-gold-400">|</span>
+            <button type="button" onclick="selectSubject('SCI')" class="text-gold-400 scale-105 transition">SCI</button>
+            <span class="text-gold-400">|</span>
+            <button type="button" onclick="selectSubject('ENG')" class="text-white active:text-gold-400 transition">ENG</button>
+            <span class="text-gold-400">|</span>
+            <button type="button" onclick="selectSubject('GK')" class="text-white active:text-gold-400 transition">GK</button>
+        </div>
+
+        <!-- 3 MINI FEATURE BADGES (Ultra-compact mobile row) -->
+        <div class="relative z-20 grid grid-cols-3 gap-1.5 mt-2.5 text-center">
+            <div class="bg-navy-900/85 border border-gold-400/50 rounded-lg py-1.5 px-1">
+                <i class="fa-solid fa-file-pdf text-crimson-500 text-xs block mb-0.5"></i>
+                <span class="text-[9.5px] font-bold text-white block leading-tight">FREE PDFs</span>
+            </div>
+            <div class="bg-navy-900/85 border border-gold-400/50 rounded-lg py-1.5 px-1">
+                <i class="fa-solid fa-video text-emerald-400 text-xs block mb-0.5"></i>
+                <span class="text-[9.5px] font-bold text-white block leading-tight">LIVE DOUBTS</span>
+            </div>
+            <div class="bg-navy-900/85 border border-gold-400/50 rounded-lg py-1.5 px-1">
+                <i class="fa-solid fa-trophy text-gold-400 text-xs block mb-0.5"></i>
+                <span class="text-[9.5px] font-bold text-white block leading-tight">MOCK TESTS</span>
+            </div>
+        </div>
+
+        <!-- BOTTOM TELEGRAM CTA SECTION (Curved Navy Arc + Golden Speed Lines + Working Link) -->
+        <div class="relative z-20 mt-3 pt-2.5 pb-1 px-2 rounded-t-[28px] bg-navy-900/95 border-t-[3px] border-gold-400 flex flex-col items-center">
+
+            <!-- Primary Working Telegram CTA with Flanking Speed Lines -->
+            <div class="w-full flex items-center justify-center gap-2">
+                <!-- Left Golden Speed Lines -->
+                <div class="flex flex-col gap-1 items-end w-8 shrink-0">
+                    <span class="h-0.5 w-6 bg-gold-400 rounded-full"></span>
+                    <span class="h-0.5 w-8 bg-gold-400 rounded-full"></span>
+                    <span class="h-0.5 w-5 bg-gold-400 rounded-full"></span>
+                </div>
+
+                <!-- Direct Telegram Invite Link -->
+                <a href="https://t.me/+psQPxmKMZ1hhMjg1"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="tg-pulse flex-1 bg-gradient-to-b from-telegram-400 to-telegram-500 active:scale-95 text-white font-poster text-[15px] py-2.5 px-3 rounded-2xl border-[2.5px] border-white shadow-[0_8px_20px_rgba(0,136,204,0.8)] flex items-center justify-center gap-2.5 transition">
+                    <!-- Official Telegram Paper Plane SVG -->
+                    <svg class="w-7 h-7 shrink-0 fill-current" viewBox="0 0 24 24">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <div class="text-left leading-tight">
+                        <span class="block text-[8.5px] font-sans font-extrabold uppercase text-sky-100 tracking-wider">
+                            100% Free Notes &amp; Live Links
+                        </span>
+                        <span>JOIN TELEGRAM NOW</span>
+                    </div>
+                </a>
+
+                <!-- Right Golden Speed Lines -->
+                <div class="flex flex-col gap-1 items-start w-8 shrink-0">
+                    <span class="h-0.5 w-6 bg-gold-400 rounded-full"></span>
+                    <span class="h-0.5 w-8 bg-gold-400 rounded-full"></span>
+                    <span class="h-0.5 w-5 bg-gold-400 rounded-full"></span>
+                </div>
+            </div>
+
+            <!-- Secondary Copy Invite Link Button (Fallback for in-app browsers) -->
+            <div class="mt-2 flex items-center justify-center gap-2">
+                <button type="button" onclick="copyTelegramInvite()" id="copy-tg-btn"
+                        class="bg-navy-800 active:bg-navy-900 text-gold-300 border border-gold-400/60 text-[10px] font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 transition">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copy-tg-label">Copy Invite Link</span>
+                </button>
+                <span class="text-[9.5px] text-blue-200 font-medium">Instant Free Access</span>
+            </div>
+        </div>
+
+        <!-- Bottom Gold Wave Accent -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500 rounded-full mt-1.5"></div>
+    </div>
+
+    <!-- Hidden textarea for reliable mobile clipboard copy -->
+    <textarea id="tg-link-input" class="sr-only" readonly>https://t.me/+psQPxmKMZ1hhMjg1</textarea>
+
+    <script>
+        const subjectSchedules = {
+            MATH: "MATH (Red): 9:00 AM Live + Shortcut Formula PDFs on Telegram!",
+            SCI:  "SCI (Blue): 11:30 AM NCERT Physics, Chem & Bio Notes on Telegram!",
+            ENG:  "ENG (Green): 4:00 PM Grammar Rules & Vocab Booster on Telegram!",
+            GK:   "GK / GS (Purple): 8:00 PM Live Quiz & Current Affairs PDFs!"
+        };
+
+        function selectSubject(code) {
+            const pillText = document.getElementById('topic-pill-text');
+            const pill = document.getElementById('topic-pill');
+            if (subjectSchedules[code]) {
+                pillText.textContent = subjectSchedules[code];
+                pill.classList.add('scale-105', 'border-white');
+                setTimeout(() => pill.classList.remove('scale-105', 'border-white'), 220);
+            }
+        }
+
+        function copyTelegramInvite() {
+            const input = document.getElementById('tg-link-input');
+            const label = document.getElementById('copy-tg-label');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                label.textContent = "Copied! Open Telegram";
+                setTimeout(() => {
+                    label.textContent = "Copy Invite Link";
+                }, 2400);
+            } catch (e) {
+                label.textContent = "t.me/+psQPxmKMZ1hhMjg1";
+            }
+        }
+    </script>
+</body>
+</html>
